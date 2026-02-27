@@ -1,0 +1,132 @@
+/* Contact section theme */
+.container-fluid {
+  background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
+  min-height: 100vh;
+  padding: 4rem 0 0 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.custom-border {
+  border-bottom: 4px solid #0ae448;
+  display: inline-block;
+  padding-bottom: 5px;
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.title {
+  font-family: "Tiny5", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.contact-links {
+  margin-top: 2rem;
+  margin-bottom: 2.5rem;
+  gap: 1.5rem;
+}
+
+.contact-item {
+  display: flex;
+  justify-content: center;
+}
+
+.contact-subtitle {
+  color: rgba(255, 255, 255, 0.85);
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  text-align: center;
+  max-width: 540px;
+  margin: 0;
+}
+
+.social-item {
+  background: linear-gradient(145deg, #151515, #232323);
+  border: 2px solid rgba(10, 228, 72, 0.2);
+  border-radius: 14px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 1.2rem 1.4rem;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  width: 100%;
+  max-width: 240px;
+  transition: all 0.35s ease;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35),
+              0 0 16px rgba(10, 228, 72, 0.1);
+}
+
+.social-item i {
+  color: #0ae448;
+  font-size: 1.6rem;
+  transition: transform 0.35s ease, text-shadow 0.35s ease;
+}
+
+.social-item:hover {
+  transform: translateY(-6px);
+  border-color: rgba(10, 228, 72, 0.6);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45),
+              0 0 22px rgba(10, 228, 72, 0.25);
+}
+
+.social-item:hover i {
+  transform: scale(1.08);
+  text-shadow: 0 0 12px rgba(10, 228, 72, 0.6);
+}
+
+.footer-row {
+  margin-top: auto;
+  width: 100%;
+}
+
+.footer {
+  background: linear-gradient(145deg, #1a1a1a, #2d2d2d);
+  border-top: 2px solid rgba(10, 228, 72, 0.35);
+  margin-top: 4rem;
+  padding: 2rem 1rem;
+  text-align: center;
+  width: 100%;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3),
+              0 0 15px rgba(10, 228, 72, 0.1);
+}
+
+.text-footer {
+  color: #ffffff;
+  font-family: "Tiny5", sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+
+@media screen and (max-width: 768px) {
+  .contact-links {
+    gap: 1rem;
+  }
+
+  .social-item {
+    max-width: 100%;
+    padding: 1rem 1.2rem;
+    font-size: 0.95rem;
+  }
+
+  .social-item i {
+    font-size: 1.4rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .social-item {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .text-footer {
+    font-size: 0.9rem;
+  }
+}
+  

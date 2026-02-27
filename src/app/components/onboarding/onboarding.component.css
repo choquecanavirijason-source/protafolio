@@ -1,0 +1,269 @@
+/* Loader Overlay */
+.loader-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #000000 0%, #0a0a0a 50%, #000000 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 40px;
+}
+
+/* Logo Wrapper con Anillos */
+.logo-wrapper {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-animated {
+  width: 140px;
+  height: 140px;
+  position: relative;
+  z-index: 2;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px rgba(10, 228, 72, 0.6));
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-15px) scale(1.05);
+  }
+}
+
+/* Resplandor del Logo */
+.logo-glow {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(circle, rgba(10, 228, 72, 0.3), transparent 70%);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+  z-index: 1;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.9;
+  }
+}
+
+/* Anillos Giratorios */
+.logo-ring,
+.logo-ring-2 {
+  position: absolute;
+  border: 2px solid rgba(10, 228, 72, 0.3);
+  border-radius: 50%;
+  border-top-color: #0ae448;
+  animation: spin 2s linear infinite;
+}
+
+.logo-ring {
+  width: 180px;
+  height: 180px;
+  animation-duration: 2s;
+}
+
+.logo-ring-2 {
+  width: 210px;
+  height: 210px;
+  animation-duration: 3s;
+  animation-direction: reverse;
+  border-top-color: #00ff6f;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Texto de Carga */
+.loading-text-container {
+  text-align: center;
+  min-height: 40px;
+}
+
+.loading-text {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin: 0;
+  animation: textGlow 2s ease-in-out infinite;
+  font-family: 'Courier New', monospace;
+}
+
+@keyframes textGlow {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(10, 228, 72, 0.5);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(10, 228, 72, 0.8), 0 0 30px rgba(10, 228, 72, 0.6);
+  }
+}
+
+/* Barra de Progreso */
+.progress-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.progress-bar-wrapper {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(10, 228, 72, 0.3);
+  position: relative;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0ae448, #00ff6f, #0ae448);
+  background-size: 200% 100%;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+  animation: shimmer 2s linear infinite;
+  box-shadow: 0 0 15px rgba(10, 228, 72, 0.6);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.progress-percentage {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0ae448;
+  letter-spacing: 2px;
+  font-family: 'Courier New', monospace;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .loader-container {
+    padding: 20px;
+    gap: 30px;
+  }
+
+  .logo-wrapper {
+    width: 150px;
+    height: 150px;
+  }
+
+  .logo-animated {
+    width: 100px;
+    height: 100px;
+  }
+
+  .logo-glow {
+    width: 120px;
+    height: 120px;
+  }
+
+  .logo-ring {
+    width: 140px;
+    height: 140px;
+  }
+
+  .logo-ring-2 {
+    width: 170px;
+    height: 170px;
+  }
+
+  .loading-text {
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+
+  .progress-container {
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-wrapper {
+    width: 120px;
+    height: 120px;
+  }
+
+  .logo-animated {
+    width: 80px;
+    height: 80px;
+  }
+
+  .logo-glow {
+    width: 100px;
+    height: 100px;
+  }
+
+  .logo-ring {
+    width: 110px;
+    height: 110px;
+  }
+
+  .logo-ring-2 {
+    width: 140px;
+    height: 140px;
+  }
+
+  .loading-text {
+    font-size: 16px;
+    letter-spacing: 1.5px;
+  }
+
+  .progress-container {
+    max-width: 250px;
+  }
+
+  .progress-percentage {
+    font-size: 12px;
+  }
+}

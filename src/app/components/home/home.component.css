@@ -1,0 +1,217 @@
+#canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  margin: 0;
+  padding: 0;
+  display: block;
+}
+
+.typing {
+    overflow: visible;
+    font-family: "Tiny5", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    width: 650px;
+    font-size: 50px;
+    color: white;
+    text-align: center;
+    position: absolute;
+    z-index: 1000;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    line-height: 1.3;
+    filter: drop-shadow(0 0 20px rgba(10, 228, 72, 0.2));
+}
+
+.typing span {
+    font-family: "Tiny5", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    white-space: nowrap;
+    overflow: hidden;
+    display: inline-block;
+    opacity: 0;
+    border-right: 3px solid transparent;
+    padding-right: 8px;
+    text-shadow: 0 0 10px rgba(10, 228, 72, 0.3);
+}
+
+/* Primera frase: "Full Stack Developer" */
+.typing span:nth-child(1) {
+    animation: 
+        fadeIn 0.3s ease-in 0.5s forwards,
+        typingFull 4s steps(25, end) 0.8s forwards,
+        blinkCursor 0.8s ease-in-out 4.8s 6,
+        stay 2s 9.6s,
+        fadeOutSmooth 1.5s ease-out 11.6s forwards;
+}
+
+/* Segunda frase: "Jason" */
+.typing span:nth-child(2) {
+    animation: 
+        fadeIn 0.3s ease-in 13.6s forwards,
+        typingShort 2.5s steps(15, end) 13.9s forwards,
+        blinkCursor 0.8s ease-in-out 16.4s 6,
+        stay 2s 21.2s,
+        fadeOutSmooth 1.5s ease-out 23.2s forwards;
+    animation-iteration-count: infinite;
+}
+
+.typing span:nth-child(1) {
+    animation-iteration-count: infinite;
+    animation-duration: 25s;
+}
+
+.typing span:nth-child(2) {
+    animation-duration: 25s;
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0;
+    }
+    to { 
+        opacity: 1;
+        display: inline-block;
+    }
+}
+
+@keyframes typingFull {
+    from { 
+        width: 0;
+        border-right-color: #0ae448;
+    }
+    to { 
+        width: 100%;
+        border-right-color: #0ae448;
+    }
+}
+
+@keyframes typingShort {
+    from { 
+        width: 0;
+        border-right-color: #0ae448;
+    }
+    to { 
+        width: 100%;
+        border-right-color: #0ae448;
+    }
+}
+
+@keyframes blinkCursor {
+    0%, 100% { 
+        border-right-color: #0ae448;
+        box-shadow: 2px 0 5px rgba(10, 228, 72, 0.5);
+    }
+    50% { 
+        border-right-color: transparent;
+        box-shadow: none;
+    }
+}
+
+@keyframes stay {
+    from, to {
+        opacity: 1;
+        width: 100%;
+    }
+}
+
+@keyframes fadeOutSmooth {
+    0% { 
+        opacity: 1;
+        transform: translateX(0);
+        filter: blur(0);
+    }
+    70% {
+        opacity: 0.3;
+        transform: translateX(-10px);
+    }
+    100% { 
+        opacity: 0;
+        transform: translateX(-20px);
+        filter: blur(2px);
+        display: none;
+        width: 0;
+    }
+}
+
+/* Media query para dispositivos móviles */
+@media (max-width: 600px) {
+
+    .typing {
+        overflow: visible;
+        font-family: "Tiny5", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        width: 90%;
+        max-width: 350px;
+        font-size: 20px;
+        color: white;
+        text-align: center;
+        position: relative;
+        z-index: 4;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        line-height: 1.4;
+    }
+
+    .typing span {
+        font-family: "Tiny5", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        white-space: nowrap;
+        overflow: hidden;
+        display: inline-block;
+        opacity: 0;
+        border-right: 2px solid transparent;
+        padding-right: 5px;
+        text-shadow: 0 0 8px rgba(10, 228, 72, 0.3);
+    }
+
+    /* Ajuste para móviles - textos más pequeños */
+    .typing span:nth-child(1) {
+        font-size: 18px;
+    }
+
+    .typing span:nth-child(2) {
+        font-size: 22px;
+    }
+}
+
+
+
+
+@media screen and (max-width: 768px) {
+    #canvas {
+      display: none; /* Oculta el canvas en pantallas más pequeñas */
+    }
+    .mobile-content {
+        display: block; /* Muestra el contenido alternativo en pantallas más pequeñas */
+      }
+  }
+
+#hello {
+  overflow: hidden;
+  max-width: 100vw;
+  max-height: 100vh;
+  box-sizing: border-box;
+}
+
+* {
+  box-sizing: border-box;
+}
